@@ -1,0 +1,34 @@
+services:
+  proxy:
+    build:
+      context: .
+    image: linear-gitlab-sync:local
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      HOST: 0.0.0.0
+      NODE_ENV: production
+    ports:
+      - "127.0.0.1:${HOST_PORT:-3100}:${PORT:-3100}"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "bun -e \"const port = process.env.PORT || '3100'; const response = await fetch('http://127.0.0.1:' + port + '/healthz'); process.exit(response.ok ? 0 : 1)\""
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  tunnel:
+    image: cloudflare/cloudflared:2026.5.0
+    restart: unless-stopped
+    depends_on:
+      proxy:
+        condition: service_healthy
+    command: tunnel --config /etc/cloudflared/config.yml run
+    volumes:
+      - ./cloudflared/config.yml:/etc/cloudflared/config.yml:ro
+      - ${CLOUDFLARED_CREDENTIALS_FILE:?Set CLOUDFLARED_CREDENTIALS_FILE in .env}:/etc/cloudflared/credentials.json:ro

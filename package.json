@@ -1,0 +1,30 @@
+{
+  "name": "linear-gitlab-sync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local Bun proxy that exposes a private GitLab instance to Linear.",
+  "type": "module",
+  "packageManager": "bun@1.3.13",
+  "engines": {
+    "bun": ">=1.3.13"
+  },
+  "scripts": {
+    "docker:build": "docker compose build",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "docker:ps": "docker compose ps",
+    "docker:restart": "docker compose restart",
+    "docker:up": "docker compose up -d --build",
+    "cloudflared:write-config": "bun scripts/write-cloudflared-config.ts",
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.1.11"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.2",
+    "typescript": "^5.9.3"
+  }
+}

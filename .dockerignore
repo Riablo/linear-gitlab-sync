@@ -1,0 +1,12 @@
+.DS_Store
+.env
+.env.*
+.git
+.run
+cloudflared/config.yml
+cloudflared/*.json
+cloudflared/*.pem
+coverage
+dist
+logs
+node_modules

@@ -1,0 +1,9 @@
+tunnel: <cloudflare-tunnel-id-or-name>
+credentials-file: /etc/cloudflared/credentials.json
+protocol: http2
+
+ingress:
+  - hostname: gitlab-linear.example.com
+    service: http://proxy:3100
+  - service: http_status:404
+
